@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guerrilla Gallery — The Streets Are the Gallery</title>
-  <meta name="description" content="Discover, hunt, collect, and support real-world independent street art on a live interactive map. Climb the ranks from Insurgent to Icon." />
+  <title>Guerrilla Gallery — Real art. Real places. Made by primates.</title>
+  <meta name="description" content="Real art. Real places. Made by primates. Discover, hunt, collect, and support real-world independent street art on a live interactive map." />
   <link rel="icon" type="image/png" href="/logo.png" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
@@ -21,7 +21,6 @@
       <ul class="nav-links">
         <li><a href="#how-it-works">How It Works</a></li>
         <li><a href="#map-pins">Map Pins</a></li>
-        <li><a href="#ranks">Rank Ladder</a></li>
         <li><a href="#safety">Safety &amp; Legal</a></li>
         <li><a href="/support.html">Support</a></li>
       </ul>
@@ -34,7 +33,7 @@
     <div class="container hero-grid">
       <div>
         <div class="eyebrow">Edition 01 · Worldwide Street Art Network</div>
-        <h1>The Streets Are <em>the Gallery.</em></h1>
+        <h1>Real art. Real places. <em>Made by primates.</em></h1>
         <p class="lead">
           No white walls. No gatekeepers. Artists hide real physical art in safe public places, drop exact GPS clues, and let hunters track pieces down with our 16-bit gorilla guide — then scan, collect, message the artist, or order prints direct.
         </p>
@@ -56,16 +55,186 @@
         </div>
       </div>
 
-      <div>
-        <figure class="print-frame">
-          <div class="print-art-wrap">
-            <img src="/logo.png" alt="Guerrilla Gallery original hand-inked gorilla wearing a beret holding a paintbrush" />
+      <!-- LIVE INTERACTIVE IPHONE DEMO -->
+      <div class="phone-stage">
+        <div class="iphone-shell" aria-label="Interactive Guerrilla Gallery iPhone live preview">
+          <div class="iphone-screen">
+            <div class="dynamic-island"></div>
+            <div class="iphone-statusbar">
+              <span>9:41</span>
+              <span>5G · 100%</span>
+            </div>
+
+            <div class="demo-viewport">
+              <!-- SLIDE 0: LIVE 16-BIT GORILLA MAP HUNT -->
+              <div class="demo-slide active" data-slide="0">
+                <canvas id="gorilla-map-canvas" width="568" height="960"></canvas>
+                <div class="map-hud-top">
+                  <span class="map-chip"><span class="map-dot-live"></span>Bellingham, WA</span>
+                  <span class="map-chip" style="color:#ffd54f;">✦ 1-Time Drop Nearby</span>
+                </div>
+                <div class="map-toast" id="map-live-toast">
+                  <span style="font-size:16px;" id="map-toast-icon">🦍</span>
+                  <div>
+                    <div class="map-toast-title" id="map-toast-title">Pursuing "Red Beret Linocut"</div>
+                    <div class="map-toast-sub" id="map-toast-sub">48.7519° N · Clue: Behind cedar planter</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SLIDE 1: ARTWORK DETAIL & CLAIMABLE DROP -->
+              <div class="demo-slide" data-slide="1">
+                <div class="app-tile-body">
+                  <div class="tile-head">
+                    <span>Artwork Detail</span>
+                    <span class="tile-tag" style="background:rgba(255,213,79,0.2);color:#ffd54f;border:1px solid #ffd54f;">✦ One-Time Drop</span>
+                  </div>
+                  <div class="art-preview-banner">
+                    <span class="tile-tag" style="align-self:flex-start;background:rgba(13,17,23,0.85);color:#22c55e;">✓ Safe Placement Certified</span>
+                    <div>
+                      <div style="font-size:13.5px;font-weight:800;color:#fff;">Red Beret Linocut #04</div>
+                      <div style="font-size:9.5px;color:#e5e7eb;">by @primate_press · 18m away</div>
+                    </div>
+                    <img src="/logo.png" alt="Artwork preview" />
+                  </div>
+                  <div class="tile-card">
+                    <div style="font-size:9px;color:#ffd54f;font-weight:700;text-transform:uppercase;margin-bottom:3px;">Hidden Location Clue</div>
+                    <div style="font-size:10.5px;color:#e5e7eb;">"Tucked in a waterproof sleeve behind the cedar bench on Railroad Ave."</div>
+                  </div>
+                  <div class="tile-card" style="display:flex;justify-content:space-between;align-items:center;">
+                    <div>
+                      <div style="font-size:11px;font-weight:700;color:#fff;">Order Museum Print</div>
+                      <div style="font-size:9px;color:#9aa3b2;">8×10 · 16×20 · Ships via Stripe</div>
+                    </div>
+                    <span style="background:#c82829;color:#fff;font-size:10px;font-weight:800;padding:5px 10px;border-radius:8px;">$35</span>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto;">
+                    <div style="background:#16a34a;color:#fff;text-align:center;font-size:10px;font-weight:800;padding:7px;border-radius:9px;">📷 Scan &amp; Claim</div>
+                    <div style="background:#1e2636;color:#93c5fd;text-align:center;font-size:10px;font-weight:700;padding:7px;border-radius:9px;border:1px solid rgba(147,197,253,0.35);">💬 Message Artist</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SLIDE 2: ARTIST PROFILE & FOUND COLLECTION -->
+              <div class="demo-slide" data-slide="2">
+                <div class="app-tile-body">
+                  <div class="tile-head">
+                    <span>Artist Profile</span>
+                    <span class="tile-tag" style="background:rgba(34,197,94,0.18);color:#4ade80;">Verified Dropper</span>
+                  </div>
+                  <div class="tile-card" style="display:flex;align-items:center;gap:10px;">
+                    <img src="/logo.png" alt="Artist avatar" style="width:48px;height:48px;border-radius:50%;border:2px solid #c82829;background:#f5f0eb;object-fit:cover;" />
+                    <div>
+                      <div style="font-size:13px;font-weight:800;color:#fff;">Maya Vance</div>
+                      <div style="font-size:9.5px;color:#9aa3b2;">@primate_press · Bellingham, WA</div>
+                      <div style="font-size:9px;color:#ffd54f;margin-top:2px;">Block prints, linocuts &amp; chalk murals</div>
+                    </div>
+                  </div>
+                  <div class="stat-row-3">
+                    <div class="mini-stat"><strong>18</strong><span>Drops Live</span></div>
+                    <div class="mini-stat"><strong>42</strong><span>Art Found</span></div>
+                    <div class="mini-stat"><strong>126</strong><span>Collectors</span></div>
+                  </div>
+                  <div style="font-size:10px;font-weight:700;color:#9aa3b2;margin-top:2px;">Found &amp; Archived Gallery</div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1;">
+                    <div class="tile-card" style="background:linear-gradient(135deg,#2a1618,#141923);display:flex;flex-direction:column;justify-content:flex-end;">
+                      <div style="font-size:10px;font-weight:700;color:#fff;">Alleyway Ape</div>
+                      <div style="font-size:8.5px;color:#a78bfa;">● Purple · Found</div>
+                    </div>
+                    <div class="tile-card" style="background:linear-gradient(135deg,#1d222c,#0d1117);display:flex;flex-direction:column;justify-content:flex-end;">
+                      <div style="font-size:10px;font-weight:700;color:#fff;">Old Mill Mural</div>
+                      <div style="font-size:8.5px;color:#9ca3af;">● Ghost Archive</div>
+                    </div>
+                    <div class="tile-card" style="background:linear-gradient(135deg,#132a1d,#141923);display:flex;flex-direction:column;justify-content:flex-end;">
+                      <div style="font-size:10px;font-weight:700;color:#fff;">Cedar Woodcut</div>
+                      <div style="font-size:8.5px;color:#4ade80;">✦ Your Drop</div>
+                    </div>
+                    <div class="tile-card" style="background:linear-gradient(135deg,#2f1b10,#141923);display:flex;flex-direction:column;justify-content:flex-end;">
+                      <div style="font-size:10px;font-weight:700;color:#fff;">Neon Octopus</div>
+                      <div style="font-size:8.5px;color:#fb923c;">🔥 Trending</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SLIDE 3: COMMUNITY FORUM (LOCAL / REGIONAL / GLOBAL) -->
+              <div class="demo-slide" data-slide="3">
+                <div class="app-tile-body">
+                  <div class="tile-head">
+                    <span>Community Forum</span>
+                    <span class="tile-tag" style="background:rgba(56,189,248,0.18);color:#38bdf8;">Live Feed</span>
+                  </div>
+                  <div class="scope-pills">
+                    <span class="scope-pill active">📍 Local · Bellingham</span>
+                    <span class="scope-pill">🌲 Regional</span>
+                    <span class="scope-pill">🌍 Global</span>
+                  </div>
+                  <div class="forum-item">
+                    <h5>🔥 Friday Night Free-Art Drop on Holly St!</h5>
+                    <p>Hiding 5 signed linocuts between the coffee shop and bookstore at 6pm. Watch for Gold Diamond pins!</p>
+                    <div class="forum-meta"><span>@primate_press · 12m ago</span><span>▲ 34 · 💬 11</span></div>
+                  </div>
+                  <div class="forum-item">
+                    <h5>🖤 Unlocked the 2024 Dockside Ghost Archive</h5>
+                    <p>Walked within 50m of the demolished warehouse and revealed the original mural in my collection.</p>
+                    <div class="forum-meta"><span>@street_scout · 1h ago</span><span>▲ 21 · 💬 6</span></div>
+                  </div>
+                  <div class="forum-item">
+                    <h5>Best waterproof sleeves for PNW rain drops?</h5>
+                    <p>Testing archival zip bags + backing board so pieces stay crisp through winter drizzle.</p>
+                    <div class="forum-meta"><span>@raincity_ink · 3h ago</span><span>▲ 19 · 💬 14</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SLIDE 4: DIRECT MESSAGING & AI CAMERA SCAN -->
+              <div class="demo-slide" data-slide="4">
+                <div class="app-tile-body">
+                  <div class="tile-head">
+                    <span>Direct Messages</span>
+                    <span class="tile-tag" style="background:rgba(34,197,94,0.18);color:#4ade80;">● Realtime</span>
+                  </div>
+                  <div class="tile-card" style="display:flex;flex-direction:column;gap:7px;flex:1;">
+                    <div style="font-size:10px;font-weight:700;color:#9aa3b2;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:5px;">
+                      Chat with @primate_press
+                    </div>
+                    <div class="chat-bubble me">Just tracked down your Red Beret linocut using the gorilla path!! 🔥</div>
+                    <div class="chat-bubble them">YES!! You were first — saw the Gold Diamond pin flip Black right as you scanned it!</div>
+                    <div class="chat-bubble me">Framing it tonight. Do you have 16×20 prints available too?</div>
+                    <div class="chat-bubble them">Yep! Tap "Order Museum Print" right on the artwork page 🙌</div>
+                  </div>
+                  <div class="tile-card" style="background:linear-gradient(135deg,#1f1829,#141923);border-color:rgba(168,85,247,0.45);display:flex;align-items:center;gap:9px;">
+                    <span style="font-size:20px;">📸</span>
+                    <div>
+                      <div style="font-size:10.5px;font-weight:800;color:#fff;">AI Visual Recognition &amp; QR Scan</div>
+                      <div style="font-size:9px;color:#c4b5fd;">Point your camera at real street art to identify &amp; claim it instantly.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive iPhone Tab Bar -->
+            <div class="iphone-tabbar">
+              <button type="button" class="iphone-tab-btn active" data-goto="0"><span class="tab-ico">🗺️</span>Map</button>
+              <button type="button" class="iphone-tab-btn" data-goto="1"><span class="tab-ico">✦</span>Art</button>
+              <button type="button" class="iphone-tab-btn" data-goto="2"><span class="tab-ico">👤</span>Profile</button>
+              <button type="button" class="iphone-tab-btn" data-goto="3"><span class="tab-ico">🏛️</span>Forum</button>
+              <button type="button" class="iphone-tab-btn" data-goto="4"><span class="tab-ico">💬</span>Chat</button>
+            </div>
           </div>
-          <figcaption class="print-caption">
-            <span class="handwritten">"Art belongs outside the velvet rope."</span>
-            <span class="mono">48.7519° N · 122.4787° W</span>
-          </figcaption>
-        </figure>
+        </div>
+
+        <div class="demo-caption">
+          <span class="handwritten" style="font-size:1.2rem;color:var(--ink);" id="demo-stage-label">Live Demo · Tap any tab to explore</span>
+          <div class="demo-progress-dots" id="demo-dots">
+            <button type="button" class="demo-dot active" data-goto="0" aria-label="Map demo"></button>
+            <button type="button" class="demo-dot" data-goto="1" aria-label="Artwork detail"></button>
+            <button type="button" class="demo-dot" data-goto="2" aria-label="Artist profile"></button>
+            <button type="button" class="demo-dot" data-goto="3" aria-label="Community forum"></button>
+            <button type="button" class="demo-dot" data-goto="4" aria-label="Direct messages"></button>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -74,7 +243,7 @@
   <section id="how-it-works" class="section">
     <div class="container">
       <div class="eyebrow">How the Movement Works</div>
-      <h2 class="section-title">From Studio to Street in Four Steps.</h2>
+      <h2 class="section-title">From Studio to Street in Three Steps.</h2>
       <p class="lead">
         Built around real-world art drops, transparent GPS coordinates, and direct artist-to-collector connection — no algorithms hiding your work.
       </p>
@@ -84,7 +253,7 @@
           <div class="card-num">01</div>
           <h3>Hide Art &amp; Lock Exact GPS</h3>
           <p>
-            Photograph your piece, write a hidden-spot clue, and drop a pin locked to your exact live GPS coordinates (preventing ghost art) — or switch to offline pin mode for low-service areas.
+            Photograph your piece, write a hidden-spot clue, choose One-Time Claimable Drop or Permanent Display, and lock the pin to your live GPS — or switch to offline pin mode for low-service areas.
           </p>
         </article>
         <article class="card">
@@ -111,14 +280,19 @@
       <div class="eyebrow">The Living Map</div>
       <h2 class="section-title">Every Pin Tells a Story.</h2>
       <p class="lead">
-        Whether a piece was dropped five minutes ago or painted over last summer, the map keeps the street art history of your city alive.
+        Whether a piece is a one-time treasure drop left five minutes ago or a beloved mural painted over last summer, the map keeps the street art history of your city alive.
       </p>
 
       <div class="pin-grid">
         <div class="pin-card">
+          <span class="pin-dot diamond" style="background: #f59e0b; color: #fff;"><span>✦</span></span>
+          <h4>Gold Diamond — One-Time Drop</h4>
+          <p>Take-home free-art drop. First hunter to scan &amp; claim it keeps it, and the pin flips to Black automatically.</p>
+        </div>
+        <div class="pin-card">
           <span class="pin-dot" style="background: var(--sage);"></span>
           <h4>Green — Your Art</h4>
-          <p>Pieces you created, placed, and pinned with live GPS coordinates and hidden clues.</p>
+          <p>Pieces you created, placed, and pinned — relocate or archive them to Black anytime from the map.</p>
         </div>
         <div class="pin-card">
           <span class="pin-dot" style="background: var(--crimson);"></span>
@@ -128,7 +302,7 @@
         <div class="pin-card">
           <span class="pin-dot" style="background: var(--violet);"></span>
           <h4>Purple — Discovered</h4>
-          <p>Artworks you tracked down in person and permanently saved to your collection.</p>
+          <p>Artworks you tracked down in person and permanently saved to your Found collection.</p>
         </div>
         <div class="pin-card">
           <span class="pin-dot" style="background: var(--flame); color: #fff;">🔥</span>
@@ -139,50 +313,6 @@
           <span class="pin-dot" style="background: #1c1e22;"></span>
           <h4>Black — Ghost Archive</h4>
           <p>Claimed or removed pieces. Walk within 50m of the original spot to reveal what once lived there.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- RANK LADDER -->
-  <section id="ranks" class="section section-ink">
-    <div class="container">
-      <div class="eyebrow" style="color: #f38b6b;">Local · Regional · Global Leaderboards</div>
-      <h2 class="section-title" style="color: var(--paper);">Climb From Insurgent to Icon.</h2>
-      <p class="lead muted">
-        Compete in your own city, represent your region (Pacific Northwest, Midwest, East Coast, Europe, and beyond), and climb the Global Leaderboard. Every drop, discovery, and community thread earns XP and unlocks real creator tools.
-      </p>
-
-      <div class="rank-grid">
-        <div class="rank-card">
-          <span class="rank-badge" style="color: #b7afa5;">TIER 1 · 0 XP</span>
-          <h4>Insurgent</h4>
-          <p>Drop artwork pins with clues, hunt hidden art on the map, and join Local, Regional &amp; Global forums.</p>
-        </div>
-        <div class="rank-card">
-          <span class="rank-badge" style="color: #4ade80;">TIER 2 · 250 XP</span>
-          <h4>Scout</h4>
-          <p>Verified Scout badge on pins &amp; threads, priority Local City visibility, and custom artist social links.</p>
-        </div>
-        <div class="rank-card">
-          <span class="rank-badge" style="color: #38bdf8;">TIER 3 · 750 XP</span>
-          <h4>Comrade</h4>
-          <p>Sell originals &amp; prints with boosted local discovery, receive direct commission requests, and boost drops.</p>
-        </div>
-        <div class="rank-card">
-          <span class="rank-badge" style="color: #c084fc;">TIER 4 · 2,000 XP</span>
-          <h4>Vanguard</h4>
-          <p>Unlock Live Streaming for studio sessions &amp; art drops, Regional Artist spotlight, and lower platform fees (6%).</p>
-        </div>
-        <div class="rank-card">
-          <span class="rank-badge" style="color: #fbbf24;">TIER 5 · 4,500 XP</span>
-          <h4>Commandant</h4>
-          <p>Host Multi-Artist Gallery Events, curate Regional Art Trails, and earn Gold Aura pins on the map.</p>
-        </div>
-        <div class="rank-card">
-          <span class="rank-badge" style="color: #f87171;">TIER 6 · 10,000 XP</span>
-          <h4>Icon</h4>
-          <p>Global Featured Gallery &amp; brand drop invitations, lowest 4% marketplace fee, and Hall of Fame crest.</p>
         </div>
       </div>
     </div>
@@ -265,7 +395,7 @@
   <script>
     // Update these two URLs once public App Store & Google Play links are live:
     const APP_LINKS = {
-      iosPublicUrl: '',      // e.g. 'https://apps.apple.com/app/idYOUR_APP_ID' or public TestFlight URL
+      iosPublicUrl: '',      // e.g. 'https://apps.apple.com/app/id6845392997'
       androidPublicUrl: '',  // e.g. 'https://play.google.com/store/apps/details?id=com.guerrillagallery.app'
     };
 
@@ -296,7 +426,7 @@
         modalEyebrow.textContent = 'Android · Google Play';
         modalTitle.textContent = 'Join Android Early Access';
         modalBody.textContent =
-          'Our Google Play release is entering closed beta testing. Drop your Gmail address to join the founding Android tester group and unlock early Scout perks.';
+          'Our Google Play release is entering closed beta testing. Drop your Gmail address to join the founding Android tester group.';
         modalCtaWrap.innerHTML =
           '<a class="btn btn-ink btn-sm" href="mailto:admin@guerrillagallery.art?subject=Guerrilla%20Gallery%20Android%20Beta%20Tester&body=Hi%2C%20add%20my%20Google%20Play%20email%20to%20the%20Android%20beta%20group!">Join Android Beta</a>' +
           '<a class="btn btn-paper btn-sm" href="/support.html">Learn More</a>';
@@ -329,6 +459,356 @@
       launchStatus.textContent = '✓ You\'re on the list! We\'ll notify ' + email + ' as drops go live.';
       launchEmail.value = '';
     });
+
+    // ── LIVE 16-BIT RED-BERET GORILLA MAP & FEATURE CAROUSEL ──
+    (function initIphoneLiveDemo() {
+      const PALETTE = {
+        k: '#121318', d: '#232732', f: '#3A4050', h: '#576078',
+        s: '#8894AD', m: '#78665E', n: '#A99286', p: '#D4BFB3',
+        w: '#FFFFFF', r: '#DC2626', b: '#FF5C5C', c: '#8B1119',
+        g: 'rgba(0,0,0,0.32)',
+      };
+
+      const IDLE_FRAMES = [
+        [
+          '........................','........................','...........kc...........',
+          '........kkkcrkkk........','.......krbbbrrrrk.......','.......krrbrrrcck.......',
+          '........kcccccck........','.......kffhhhhffk.......','......kdmwknnwkmdk......',
+          '.....kfdmkknnkkmdfk.....','......kfmpkppkpmfk......','......kfmppppppmfk......',
+          '....kkdfhmnppnmhfdkk....','...kdfhffmnppnmffhfdk...','..kdfhfffmmnnmmfffhfdk..',
+          '..kdfdffmmnnnnmmffdfdk..','..kdffdfmmnnnnmmfdffdk..','..kdffdfdffmmffdfdffdk..',
+          '..kdffdkdfddddfdkdffdk..','..kmnmk.kdffdfdk.kmnmk..','..kppmk.kdfkkfdk.kmppk..',
+          '...kkk..kmnkknmk..kkk...','..ggggg.kkk..kkk.ggggg..','........................',
+        ],
+        [
+          '........................','........................','...........kc...........',
+          '........kkkcrkkk........','.......krbbbrrrrk.......','.......krrbrrrcck.......',
+          '........kcccccck........','.......kffhhhhffk.......','......kdmwknnwkmdk......',
+          '.....kfdmkknnkkmdfk.....','......kfmpkppkpmfk......','...kddfhmppppppmhfddk...',
+          '..kdfhhffmnppnmffhhfdk..','..kdfhfffmnppnmfffhfdk..','..kdfdffmmnnnnmmffdfdk..',
+          '..kdffdfmmnnnnmmfdffdk..','..kdffdfdffmmffdfdffdk..','..kdffdkdfddddfdkdffdk..',
+          '..kdffdkdfddddfdkdffdk..','..kmnmk.kdffdfdk.kmnmk..','..kppmk.kdfkkfdk.kmppk..',
+          '...kkk..kmnkknmk..kkk...','..ggggg.kkk..kkk.ggggg..','........................',
+        ],
+        [
+          '........................','........................','...........kc...........',
+          '........kkkcrkkk........','.......krbbbrrrrk.......','.......krrbrrrcck.......',
+          '........kcccccck........','.......kffhhhhffk.......','......kdmnnnnnnmdk......',
+          '.....kfdmkknnkkmdfk.....','......kfmpkppkpmfk......','...kddfhmppppppmhfddk...',
+          '..kdfhhffmnppnmffhhfdk..','..kdfhfffmnppnmfffhfdk..','..kdfdffmmnnnnmmffdfdk..',
+          '..kdffdfmmnnnnmmfdffdk..','..kdffdfdffmmffdfdffdk..','..kdffdkdfddddfdkdffdk..',
+          '..kdffdkdfddddfdkdffdk..','..kmnmk.kdffdfdk.kmnmk..','..kppmk.kdfkkfdk.kmppk..',
+          '...kkk..kmnkknmk..kkk...','..ggggg.kkk..kkk.ggggg..','........................',
+        ],
+      ];
+
+      const WALK_FRAMES = [
+        [
+          '........................','........................','..............kc........',
+          '...........kkkcrkk......','..........krbbbrrrk.....','..........krrbrrcck.....',
+          '...........kcccccck.....','..........kffhhhffk.....','.........kdfmnnwknfk....',
+          '........kdfhmnnkknppk...','.....kkdfsshfmmnppnpk...','...kdfsshhffffmnnnmk....',
+          '..kdfsshhfffffmnnffk....','..kdfshffddffffhfffk....','..kdfdffkdddfkfhffdk....',
+          '..kdffdk.kdfk.kfhffdk...','..kdffk..kdfk..kffdfk...','.kdfdk...kdfk...kdfdk...',
+          '.kmnk....kmnk...kmnmk...','.kppk....kppk...kppmk...','..kk......kk.....kkk....',
+          '.gggg....gggg...ggggg...','........................','........................',
+        ],
+        [
+          '........................','........................','........................',
+          '..............kc........','...........kkkcrkk......','..........krbbbrrrk.....',
+          '..........krrbrrcck.....','...........kcccccck.....','..........kffhhhffk.....',
+          '.........kdfmnnwknfk....','........kdfhmnnkknppk...','.....kkdfsshfmmnppnpk...',
+          '...kdfsshhffffmnnnmk....','..kdfsshhfffffmnnffk....','..kdfshffddffffhfffk....',
+          '...kdfdfkdddfkffhffk....','...kdfdk.kdfk.kffdfk....','....kdfk.kdfk.kdfdk.....',
+          '....kmnk.kmnk.kmnmk.....','....kppk..kk..kppmk.....','.....kk........kkk......',
+          '...ggggg......ggggg.....','........................','........................',
+        ],
+        [
+          '........................','........................','.............kc.........',
+          '..........kkkcrkk.......','.........krbbbrrrk......','.........krrbrrcck......',
+          '..........kcccccck......','..........kffhhhffk.....','.........kdfmnnwknfk....',
+          '........kdfhmnnkknppk...','.....kkdfsshfmmnppnpk...','...kdfsshhffffmnnnmk....',
+          '..kdfsshhfffffmnnffk....','..kdfshffddffhffffdk....','..kdffdkdfddkfhfffdk....',
+          '...kdfdkkdfk.kdffdfk....','...kdfk.kdfk..kdfkdfk...','..kdfk..kdfk..kdk.kdfk..',
+          '..kmnk..kmnk..kmn.kmnk..','..kppk..kppk...kk.kppk..','...kk....kk........kk...',
+          '..gggg..gggg......gggg..','........................','........................',
+        ],
+        [
+          '........................','..............kc........','...........kkkcrkk......',
+          '..........krbbbrrrk.....','..........krrbrrcck.....','...........kcccccck.....',
+          '..........kffhhhffk.....','.........kdfmnnwknfk....','........kdfhmnnkknppk...',
+          '.....kkdfsshfmmnppnpk...','...kdfsshhffffmnnnmk....','..kdfsshhfffffmnnffk....',
+          '..kdfshffddffffhfffk....','...kdfdfkdddfkffhffk....','...kdfdk.kdfk.kffdfk....',
+          '...kdfk..kdfk..kdfdk....','...kmnk..kdfk..kmnmk....','...kppk..kmnk..kppmk....',
+          '....kk...kppk...kkk.....','..........kk............','........................',
+          '...gggg..gggg..ggggg....','........................','........................',
+        ],
+      ];
+
+      const canvas = document.getElementById('gorilla-map-canvas');
+      const ctx = canvas.getContext('2d');
+      const toastEl = document.getElementById('map-live-toast');
+      const toastIcon = document.getElementById('map-toast-icon');
+      const toastTitle = document.getElementById('map-toast-title');
+      const toastSub = document.getElementById('map-toast-sub');
+
+      // Waypoints along downtown city blocks toward the Gold Diamond One-Time Drop
+      const ROUTE = [
+        { x: 112, y: 740 },
+        { x: 112, y: 550 },
+        { x: 315, y: 550 },
+        { x: 315, y: 365 },
+        { x: 432, y: 365 },
+        { x: 432, y: 270 },
+      ];
+
+      function drawRoundPin(x, y, fill, flame) {
+        if (flame) {
+          ctx.save();
+          ctx.fillStyle = 'rgba(255, 115, 0, 0.35)';
+          ctx.beginPath();
+          ctx.arc(x, y - 22, 30, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#ff7a00';
+          ctx.beginPath();
+          ctx.moveTo(x, y - 56);
+          ctx.quadraticCurveTo(x + 26, y - 34, x + 22, y - 10);
+          ctx.quadraticCurveTo(x, y + 4, x - 22, y - 10);
+          ctx.quadraticCurveTo(x - 26, y - 34, x, y - 56);
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.save();
+        ctx.fillStyle = fill;
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.quadraticCurveTo(x - 20, y - 18, x - 20, y - 32);
+        ctx.arc(x, y - 32, 20, Math.PI, 0, false);
+        ctx.quadraticCurveTo(x + 20, y - 18, x, y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = flame ? '#fff3b0' : 'rgba(255,255,255,0.85)';
+        ctx.beginPath();
+        ctx.arc(x, y - 32, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawDiamondPin(x, y, fill) {
+        ctx.save();
+        ctx.shadowColor = 'rgba(255, 213, 79, 0.7)';
+        ctx.shadowBlur = 16;
+        ctx.fillStyle = fill;
+        ctx.strokeStyle = '#ffd54f';
+        ctx.lineWidth = 4.5;
+        ctx.beginPath();
+        ctx.moveTo(x, y - 56);
+        ctx.lineTo(x + 26, y - 28);
+        ctx.lineTo(x, y);
+        ctx.lineTo(x - 26, y - 28);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+        // 4-point star
+        ctx.fillStyle = '#fff8dc';
+        ctx.beginPath();
+        const cy = y - 28;
+        ctx.moveTo(x, cy - 11);
+        ctx.lineTo(x + 3.5, cy - 3.5);
+        ctx.lineTo(x + 11, cy);
+        ctx.lineTo(x + 3.5, cy + 3.5);
+        ctx.lineTo(x, cy + 11);
+        ctx.lineTo(x - 3.5, cy + 3.5);
+        ctx.lineTo(x - 11, cy);
+        ctx.lineTo(x - 3.5, cy - 3.5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawGorilla(x, y, grid, flipX) {
+        const px = 3.2;
+        const size = 24 * px;
+        ctx.save();
+        ctx.translate(x, y - size * 0.78);
+        if (flipX) {
+          ctx.scale(-1, 1);
+        }
+        const ox = -size / 2;
+        for (let r = 0; r < 24; r++) {
+          const row = grid[r];
+          for (let c = 0; c < 24; c++) {
+            const ch = row[c];
+            if (ch === '.') continue;
+            ctx.fillStyle = PALETTE[ch] || '#000';
+            ctx.fillRect(ox + c * px, r * px, px + 0.3, px + 0.3);
+          }
+        }
+        ctx.restore();
+      }
+
+      let mapStartTime = performance.now();
+      const WALK_DURATION_MS = 4600;
+      const CLAIM_HOLD_MS = 1800;
+      const CYCLE_MS = WALK_DURATION_MS + CLAIM_HOLD_MS;
+
+      // Precompute total route length
+      const segLens = [];
+      let totalLen = 0;
+      for (let i = 0; i < ROUTE.length - 1; i++) {
+        const dx = ROUTE[i + 1].x - ROUTE[i].x;
+        const dy = ROUTE[i + 1].y - ROUTE[i].y;
+        const d = Math.hypot(dx, dy);
+        segLens.push(d);
+        totalLen += d;
+      }
+
+      function pointAlongRoute(t) {
+        let dist = Math.max(0, Math.min(1, t)) * totalLen;
+        for (let i = 0; i < segLens.length; i++) {
+          if (dist <= segLens[i] || i === segLens.length - 1) {
+            const frac = segLens[i] ? dist / segLens[i] : 0;
+            const a = ROUTE[i], b = ROUTE[i + 1];
+            return {
+              x: a.x + (b.x - a.x) * frac,
+              y: a.y + (b.y - a.y) * frac,
+              facingLeft: b.x < a.x,
+            };
+          }
+          dist -= segLens[i];
+        }
+        return { x: ROUTE[0].x, y: ROUTE[0].y, facingLeft: false };
+      }
+
+      function renderMapFrame(now) {
+        const elapsed = (now - mapStartTime) % CYCLE_MS;
+        const isClaimed = elapsed >= WALK_DURATION_MS;
+        const t = Math.min(1, elapsed / WALK_DURATION_MS);
+
+        // Dark stylized city map background
+        ctx.fillStyle = '#121821';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // City parks & waterfront
+        ctx.fillStyle = '#162822';
+        ctx.fillRect(36, 130, 175, 195);
+        ctx.fillRect(350, 610, 190, 210);
+        ctx.fillStyle = '#102030';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(568, 0);
+        ctx.lineTo(568, 120);
+        ctx.quadraticCurveTo(280, 175, 0, 105);
+        ctx.closePath();
+        ctx.fill();
+
+        // City street grid
+        ctx.strokeStyle = '#232e3f';
+        ctx.lineWidth = 10;
+        [112, 220, 315, 432, 520].forEach((x) => {
+          ctx.beginPath(); ctx.moveTo(x, 110); ctx.lineTo(x, 960); ctx.stroke();
+        });
+        [200, 365, 550, 740].forEach((y) => {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(568, y); ctx.stroke();
+        });
+
+        // Subtle street labels
+        ctx.fillStyle = '#475569';
+        ctx.font = 'bold 16px "JetBrains Mono", monospace';
+        ctx.fillText('HOLLY ST', 24, 354);
+        ctx.fillText('RAILROAD AVE', 330, 538);
+        ctx.fillText('BAYFRONT PARK', 52, 225);
+
+        // Dashed emerald walking route
+        ctx.save();
+        ctx.strokeStyle = isClaimed ? '#22c55e' : '#34d399';
+        ctx.lineWidth = 6;
+        ctx.setLineDash([14, 10]);
+        ctx.lineDashOffset = -(now / 30);
+        ctx.beginPath();
+        ROUTE.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+        ctx.stroke();
+        ctx.restore();
+
+        // Ambient art pins on the city map
+        drawRoundPin(178, 290, '#ef4444', true);  // Trending Red Pin
+        drawRoundPin(220, 685, '#22c55e', false); // Your Art (Green)
+        drawRoundPin(492, 650, '#a855f7', false); // Discovered (Purple)
+        drawRoundPin(105, 455, '#1f2328', false); // Ghost Archive (Black)
+
+        // Target pin: Gold Diamond One-Time Drop -> flips to Black Ghost Archive on claim!
+        if (isClaimed) {
+          drawRoundPin(432, 270, '#1f2328', false);
+        } else {
+          drawDiamondPin(432, 270, '#dc2626');
+        }
+
+        // Gorilla sprite along route
+        const pos = pointAlongRoute(t);
+        const frameIdx = Math.floor(now / 180);
+        const grid = isClaimed
+          ? IDLE_FRAMES[frameIdx % IDLE_FRAMES.length]
+          : WALK_FRAMES[frameIdx % WALK_FRAMES.length];
+        drawGorilla(pos.x, pos.y, grid, !isClaimed && pos.facingLeft);
+
+        // Update live map bottom toast
+        if (isClaimed) {
+          toastEl.classList.add('claimed');
+          toastIcon.textContent = '✦';
+          toastTitle.textContent = 'Art Found & Claimed!';
+          toastSub.textContent = 'Gold Diamond pin archived to Black Ghost Pin.';
+        } else {
+          toastEl.classList.remove('claimed');
+          toastIcon.textContent = '🦍';
+          toastTitle.textContent = 'Pursuing "Red Beret Linocut"';
+          toastSub.textContent = '48.7519° N · Clue: Behind cedar planter';
+        }
+
+        requestAnimationFrame(renderMapFrame);
+      }
+      requestAnimationFrame(renderMapFrame);
+
+      // Interactive + Auto-Advancing Feature Carousel across all 5 app tiles
+      const SLIDE_DURATIONS = [6400, 3800, 3800, 3800, 3800];
+      const SLIDE_LABELS = [
+        '1/5 · Live 16-Bit Gorilla Map Hunt',
+        '2/5 · Artwork Detail & One-Time Drop',
+        '3/5 · Artist Profile & Found Gallery',
+        '4/5 · Local / Regional / Global Forum',
+        '5/5 · Direct Chat & AI Camera Scan',
+      ];
+      const slides = document.querySelectorAll('.demo-slide');
+      const tabBtns = document.querySelectorAll('.iphone-tab-btn');
+      const dots = document.querySelectorAll('.demo-dot');
+      const stageLabel = document.getElementById('demo-stage-label');
+      let activeSlide = 0;
+      let autoTimer = null;
+
+      function goToSlide(idx, userTriggered = false) {
+        activeSlide = idx % slides.length;
+        if (activeSlide === 0) {
+          mapStartTime = performance.now();
+        }
+        slides.forEach((s, i) => s.classList.toggle('active', i === activeSlide));
+        tabBtns.forEach((b, i) => b.classList.toggle('active', i === activeSlide));
+        dots.forEach((d, i) => d.classList.toggle('active', i === activeSlide));
+        stageLabel.textContent = SLIDE_LABELS[activeSlide];
+
+        clearTimeout(autoTimer);
+        const delay = userTriggered ? SLIDE_DURATIONS[activeSlide] + 3000 : SLIDE_DURATIONS[activeSlide];
+        autoTimer = setTimeout(() => goToSlide((activeSlide + 1) % slides.length, false), delay);
+      }
+
+      document.querySelectorAll('[data-goto]').forEach((el) => {
+        el.addEventListener('click', () => goToSlide(Number(el.dataset.goto), true));
+      });
+
+      goToSlide(0, false);
+    })();
   </script>
 </body>
 </html>
