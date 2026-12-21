@@ -6,20 +6,30 @@
   <title>Guerrilla Gallery — Real art. Real places. Made by primates.</title>
   <meta name="description" content="Real art. Real places. Made by primates. Discover, hunt, collect, and support real-world independent street art on a live interactive map." />
   <link rel="icon" type="image/png" href="/logo.png" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=3" />
+  <!-- Critical iPhone demo clipping rules inline so slides can never spill out even if external CSS is cached -->
+  <style>
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 2.5rem; align-items: center; }
+    .phone-stage { display: flex; flex-direction: column; align-items: center; justify-self: end; gap: 0.6rem; }
+    .iphone-shell { position: relative; width: 262px; height: 524px; background: #141519; border-radius: 38px; padding: 9px; border: 2.5px solid #181614; box-shadow: 8px 8px 0 #181614, 0 20px 44px rgba(24,22,20,0.24); }
+    .iphone-screen { position: relative; width: 100%; height: 100%; background: #0d1117; border-radius: 30px; overflow: hidden; display: flex; flex-direction: column; color: #f5f0eb; }
+    .demo-viewport { position: relative; flex: 1; overflow: hidden; }
+    .demo-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; pointer-events: none; overflow: hidden; display: flex; flex-direction: column; }
+    .demo-slide.active { opacity: 1; visibility: visible; pointer-events: auto; }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .phone-stage { justify-self: center; } }
+  </style>
 </head>
 <body>
   <nav class="site-nav">
     <div class="nav-inner">
       <a href="/" class="brand-lockup">
-        <img src="/logo.png" alt="Guerrilla Gallery hand-inked gorilla logo" class="brand-mark" />
+        <img src="/logo.png" alt="Guerrilla Gallery logo" class="brand-mark" />
         <div>
           <span class="brand-title">Guerrilla Gallery</span>
           <span class="brand-sub">Real-World Art Unfiltered</span>
         </div>
       </a>
       <ul class="nav-links">
-        <li><a href="#how-it-works">How It Works</a></li>
         <li><a href="#map-pins">Map Pins</a></li>
         <li><a href="#safety">Safety &amp; Legal</a></li>
         <li><a href="/support.html">Support</a></li>
@@ -35,7 +45,7 @@
         <div class="eyebrow">Edition 01 · Worldwide Street Art Network</div>
         <h1>Real art. Real places. <em>Made by primates.</em></h1>
         <p class="lead">
-          No white walls. No gatekeepers. Artists hide real physical art in safe public places, drop exact GPS clues, and let hunters track pieces down with our 16-bit gorilla guide — then scan, collect, message the artist, or order prints direct.
+          No white walls. No gatekeepers. Artists hide real physical art in safe public places, drop exact GPS coordinates and clues, and let hunters track pieces down with our 16-bit gorilla guide — then scan, collect, message the artist, or order museum prints direct.
         </p>
 
         <div id="download" class="hero-actions">
@@ -55,7 +65,7 @@
         </div>
       </div>
 
-      <!-- LIVE INTERACTIVE IPHONE DEMO -->
+      <!-- COMPACT LIVE IPHONE DEMO (NEATLY ALONGSIDE MISSION STATEMENT) -->
       <div class="phone-stage">
         <div class="iphone-shell" aria-label="Interactive Guerrilla Gallery iPhone live preview">
           <div class="iphone-screen">
@@ -66,148 +76,119 @@
             </div>
 
             <div class="demo-viewport">
-              <!-- SLIDE 0: LIVE 16-BIT GORILLA MAP HUNT -->
+              <!-- SLIDE 0: LIVE 16-BIT GORILLA SQUARE MAP LOOP -->
               <div class="demo-slide active" data-slide="0">
-                <canvas id="gorilla-map-canvas" width="568" height="960"></canvas>
+                <canvas id="gorilla-map-canvas" width="488" height="840"></canvas>
                 <div class="map-hud-top">
-                  <span class="map-chip"><span class="map-dot-live"></span>Bellingham, WA</span>
-                  <span class="map-chip" style="color:#ffd54f;">✦ 1-Time Drop Nearby</span>
+                  <span class="map-chip"><span class="map-dot-live"></span>Live Map</span>
+                  <span class="map-chip" id="map-hud-status" style="color:#ffd54f;">Pursuing Pin...</span>
                 </div>
-                <div class="map-toast" id="map-live-toast">
-                  <span style="font-size:16px;" id="map-toast-icon">🦍</span>
-                  <div>
-                    <div class="map-toast-title" id="map-toast-title">Pursuing "Red Beret Linocut"</div>
-                    <div class="map-toast-sub" id="map-toast-sub">48.7519° N · Clue: Behind cedar planter</div>
+
+                <!-- Authentic In-App Pin Detail Popup when Gorilla arrives on each pin -->
+                <div class="map-sheet" id="map-pin-sheet">
+                  <div class="map-sheet-handle"></div>
+                  <div class="map-sheet-row">
+                    <div class="map-sheet-title" id="sheet-title">Red Beret Linocut #04</div>
+                    <span class="map-sheet-badge" id="sheet-badge">✦ 1-Time Drop</span>
                   </div>
+                  <div class="map-sheet-artist" id="sheet-artist">by Maya Vance · @primate_press</div>
+                  <div class="map-sheet-coords" id="sheet-coords">📍 48.75192, -122.47874</div>
+                  <div class="map-sheet-clue" id="sheet-clue">Clue: Behind the cedar bench on Railroad Ave.</div>
                 </div>
               </div>
 
-              <!-- SLIDE 1: ARTWORK DETAIL & CLAIMABLE DROP -->
+              <!-- SLIDE 1: ARTIST PROFILE & FOUND COLLECTION -->
               <div class="demo-slide" data-slide="1">
                 <div class="app-tile-body">
                   <div class="tile-head">
-                    <span>Artwork Detail</span>
-                    <span class="tile-tag" style="background:rgba(255,213,79,0.2);color:#ffd54f;border:1px solid #ffd54f;">✦ One-Time Drop</span>
-                  </div>
-                  <div class="art-preview-banner">
-                    <span class="tile-tag" style="align-self:flex-start;background:rgba(13,17,23,0.85);color:#22c55e;">✓ Safe Placement Certified</span>
-                    <div>
-                      <div style="font-size:13.5px;font-weight:800;color:#fff;">Red Beret Linocut #04</div>
-                      <div style="font-size:9.5px;color:#e5e7eb;">by @primate_press · 18m away</div>
-                    </div>
-                    <img src="/logo.png" alt="Artwork preview" />
-                  </div>
-                  <div class="tile-card">
-                    <div style="font-size:9px;color:#ffd54f;font-weight:700;text-transform:uppercase;margin-bottom:3px;">Hidden Location Clue</div>
-                    <div style="font-size:10.5px;color:#e5e7eb;">"Tucked in a waterproof sleeve behind the cedar bench on Railroad Ave."</div>
-                  </div>
-                  <div class="tile-card" style="display:flex;justify-content:space-between;align-items:center;">
-                    <div>
-                      <div style="font-size:11px;font-weight:700;color:#fff;">Order Museum Print</div>
-                      <div style="font-size:9px;color:#9aa3b2;">8×10 · 16×20 · Ships via Stripe</div>
-                    </div>
-                    <span style="background:#c82829;color:#fff;font-size:10px;font-weight:800;padding:5px 10px;border-radius:8px;">$35</span>
-                  </div>
-                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto;">
-                    <div style="background:#16a34a;color:#fff;text-align:center;font-size:10px;font-weight:800;padding:7px;border-radius:9px;">📷 Scan &amp; Claim</div>
-                    <div style="background:#1e2636;color:#93c5fd;text-align:center;font-size:10px;font-weight:700;padding:7px;border-radius:9px;border:1px solid rgba(147,197,253,0.35);">💬 Message Artist</div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- SLIDE 2: ARTIST PROFILE & FOUND COLLECTION -->
-              <div class="demo-slide" data-slide="2">
-                <div class="app-tile-body">
-                  <div class="tile-head">
                     <span>Artist Profile</span>
-                    <span class="tile-tag" style="background:rgba(34,197,94,0.18);color:#4ade80;">Verified Dropper</span>
+                    <span class="tile-tag" style="background:rgba(34,197,94,0.18);color:#4ade80;">Active Artist</span>
                   </div>
-                  <div class="tile-card" style="display:flex;align-items:center;gap:10px;">
-                    <img src="/logo.png" alt="Artist avatar" style="width:48px;height:48px;border-radius:50%;border:2px solid #c82829;background:#f5f0eb;object-fit:cover;" />
+                  <div class="tile-card" style="display:flex;align-items:center;gap:9px;">
+                    <div class="artist-avatar-badge">MV</div>
                     <div>
-                      <div style="font-size:13px;font-weight:800;color:#fff;">Maya Vance</div>
-                      <div style="font-size:9.5px;color:#9aa3b2;">@primate_press · Bellingham, WA</div>
-                      <div style="font-size:9px;color:#ffd54f;margin-top:2px;">Block prints, linocuts &amp; chalk murals</div>
+                      <div style="font-size:12px;font-weight:800;color:#fff;">Maya Vance</div>
+                      <div style="font-size:8.8px;color:#9aa3b2;">@primate_press · Bellingham, WA</div>
+                      <div style="font-size:8.3px;color:#ffd54f;margin-top:2px;">Linocuts, block prints &amp; free-art drops</div>
                     </div>
                   </div>
                   <div class="stat-row-3">
-                    <div class="mini-stat"><strong>18</strong><span>Drops Live</span></div>
-                    <div class="mini-stat"><strong>42</strong><span>Art Found</span></div>
+                    <div class="mini-stat"><strong>18</strong><span>Drops</span></div>
+                    <div class="mini-stat"><strong>42</strong><span>Found</span></div>
                     <div class="mini-stat"><strong>126</strong><span>Collectors</span></div>
                   </div>
-                  <div style="font-size:10px;font-weight:700;color:#9aa3b2;margin-top:2px;">Found &amp; Archived Gallery</div>
+                  <div style="font-size:9px;font-weight:700;color:#9aa3b2;">Found &amp; Archived Collection</div>
                   <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1;">
                     <div class="tile-card" style="background:linear-gradient(135deg,#2a1618,#141923);display:flex;flex-direction:column;justify-content:flex-end;">
-                      <div style="font-size:10px;font-weight:700;color:#fff;">Alleyway Ape</div>
-                      <div style="font-size:8.5px;color:#a78bfa;">● Purple · Found</div>
+                      <div style="font-size:9.5px;font-weight:700;color:#fff;">Red Beret Cut</div>
+                      <div style="font-size:8px;color:#ffd54f;">✦ 1-Time Drop</div>
                     </div>
-                    <div class="tile-card" style="background:linear-gradient(135deg,#1d222c,#0d1117);display:flex;flex-direction:column;justify-content:flex-end;">
-                      <div style="font-size:10px;font-weight:700;color:#fff;">Old Mill Mural</div>
-                      <div style="font-size:8.5px;color:#9ca3af;">● Ghost Archive</div>
+                    <div class="tile-card" style="background:linear-gradient(135deg,#261b33,#141923);display:flex;flex-direction:column;justify-content:flex-end;">
+                      <div style="font-size:9.5px;font-weight:700;color:#fff;">Rain Woodcut</div>
+                      <div style="font-size:8px;color:#c084fc;">● Discovered</div>
                     </div>
                     <div class="tile-card" style="background:linear-gradient(135deg,#132a1d,#141923);display:flex;flex-direction:column;justify-content:flex-end;">
-                      <div style="font-size:10px;font-weight:700;color:#fff;">Cedar Woodcut</div>
-                      <div style="font-size:8.5px;color:#4ade80;">✦ Your Drop</div>
+                      <div style="font-size:9.5px;font-weight:700;color:#fff;">Cedar Print</div>
+                      <div style="font-size:8px;color:#4ade80;">● Your Art</div>
                     </div>
-                    <div class="tile-card" style="background:linear-gradient(135deg,#2f1b10,#141923);display:flex;flex-direction:column;justify-content:flex-end;">
-                      <div style="font-size:10px;font-weight:700;color:#fff;">Neon Octopus</div>
-                      <div style="font-size:8.5px;color:#fb923c;">🔥 Trending</div>
+                    <div class="tile-card" style="background:linear-gradient(135deg,#1c2028,#0d1117);display:flex;flex-direction:column;justify-content:flex-end;">
+                      <div style="font-size:9.5px;font-weight:700;color:#fff;">Old Mill Mural</div>
+                      <div style="font-size:8px;color:#9ca3af;">● Ghost Archive</div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- SLIDE 3: COMMUNITY FORUM (LOCAL / REGIONAL / GLOBAL) -->
-              <div class="demo-slide" data-slide="3">
+              <!-- SLIDE 2: COMMUNITY FORUM (LOCAL / REGIONAL / GLOBAL) -->
+              <div class="demo-slide" data-slide="2">
                 <div class="app-tile-body">
                   <div class="tile-head">
                     <span>Community Forum</span>
                     <span class="tile-tag" style="background:rgba(56,189,248,0.18);color:#38bdf8;">Live Feed</span>
                   </div>
                   <div class="scope-pills">
-                    <span class="scope-pill active">📍 Local · Bellingham</span>
+                    <span class="scope-pill active">📍 Local</span>
                     <span class="scope-pill">🌲 Regional</span>
                     <span class="scope-pill">🌍 Global</span>
                   </div>
                   <div class="forum-item">
-                    <h5>🔥 Friday Night Free-Art Drop on Holly St!</h5>
-                    <p>Hiding 5 signed linocuts between the coffee shop and bookstore at 6pm. Watch for Gold Diamond pins!</p>
-                    <div class="forum-meta"><span>@primate_press · 12m ago</span><span>▲ 34 · 💬 11</span></div>
+                    <h5>🔥 Friday Free-Art Drop on Holly St!</h5>
+                    <p>Hiding 5 signed linocuts at 6pm — watch the map for Gold Diamond pins.</p>
+                    <div class="forum-meta"><span>@primate_press · 12m</span><span>▲ 34 · 💬 11</span></div>
                   </div>
                   <div class="forum-item">
-                    <h5>🖤 Unlocked the 2024 Dockside Ghost Archive</h5>
-                    <p>Walked within 50m of the demolished warehouse and revealed the original mural in my collection.</p>
-                    <div class="forum-meta"><span>@street_scout · 1h ago</span><span>▲ 21 · 💬 6</span></div>
+                    <h5>🖤 Unlocked the 2024 Mill Ghost Archive</h5>
+                    <p>Walked within 50m of the old warehouse and revealed the archived mural.</p>
+                    <div class="forum-meta"><span>@street_scout · 1h</span><span>▲ 21 · 💬 6</span></div>
                   </div>
                   <div class="forum-item">
-                    <h5>Best waterproof sleeves for PNW rain drops?</h5>
-                    <p>Testing archival zip bags + backing board so pieces stay crisp through winter drizzle.</p>
-                    <div class="forum-meta"><span>@raincity_ink · 3h ago</span><span>▲ 19 · 💬 14</span></div>
+                    <h5>Waterproof sleeves for winter rain drops?</h5>
+                    <p>Archival zip bags + chipboard backing keeps prints dry all weekend.</p>
+                    <div class="forum-meta"><span>@raincity_ink · 3h</span><span>▲ 19 · 💬 14</span></div>
                   </div>
                 </div>
               </div>
 
-              <!-- SLIDE 4: DIRECT MESSAGING & AI CAMERA SCAN -->
-              <div class="demo-slide" data-slide="4">
+              <!-- SLIDE 3: DIRECT MESSAGES & AI CAMERA SCAN -->
+              <div class="demo-slide" data-slide="3">
                 <div class="app-tile-body">
                   <div class="tile-head">
                     <span>Direct Messages</span>
                     <span class="tile-tag" style="background:rgba(34,197,94,0.18);color:#4ade80;">● Realtime</span>
                   </div>
-                  <div class="tile-card" style="display:flex;flex-direction:column;gap:7px;flex:1;">
-                    <div style="font-size:10px;font-weight:700;color:#9aa3b2;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:5px;">
-                      Chat with @primate_press
+                  <div class="tile-card" style="display:flex;flex-direction:column;gap:6px;flex:1;">
+                    <div style="font-size:9px;font-weight:700;color:#9aa3b2;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:4px;">
+                      @primate_press
                     </div>
-                    <div class="chat-bubble me">Just tracked down your Red Beret linocut using the gorilla path!! 🔥</div>
-                    <div class="chat-bubble them">YES!! You were first — saw the Gold Diamond pin flip Black right as you scanned it!</div>
-                    <div class="chat-bubble me">Framing it tonight. Do you have 16×20 prints available too?</div>
-                    <div class="chat-bubble them">Yep! Tap "Order Museum Print" right on the artwork page 🙌</div>
+                    <div class="chat-bubble me">Tracked down your Red Beret linocut on the gorilla path!! 🔥</div>
+                    <div class="chat-bubble them">Awesome! Saw the Gold Diamond pin flip Black as soon as you scanned it!</div>
+                    <div class="chat-bubble me">Framing it tonight — ordering a 16×20 print too.</div>
                   </div>
-                  <div class="tile-card" style="background:linear-gradient(135deg,#1f1829,#141923);border-color:rgba(168,85,247,0.45);display:flex;align-items:center;gap:9px;">
-                    <span style="font-size:20px;">📸</span>
+                  <div class="tile-card" style="background:linear-gradient(135deg,#1f1829,#141923);border-color:rgba(168,85,247,0.45);display:flex;align-items:center;gap:8px;">
+                    <span style="font-size:17px;">📸</span>
                     <div>
-                      <div style="font-size:10.5px;font-weight:800;color:#fff;">AI Visual Recognition &amp; QR Scan</div>
-                      <div style="font-size:9px;color:#c4b5fd;">Point your camera at real street art to identify &amp; claim it instantly.</div>
+                      <div style="font-size:9.8px;font-weight:800;color:#fff;">AI Visual Scan &amp; QR Unlock</div>
+                      <div style="font-size:8.4px;color:#c4b5fd;">Snap any street piece to identify &amp; claim it.</div>
                     </div>
                   </div>
                 </div>
@@ -217,62 +198,25 @@
             <!-- Interactive iPhone Tab Bar -->
             <div class="iphone-tabbar">
               <button type="button" class="iphone-tab-btn active" data-goto="0"><span class="tab-ico">🗺️</span>Map</button>
-              <button type="button" class="iphone-tab-btn" data-goto="1"><span class="tab-ico">✦</span>Art</button>
-              <button type="button" class="iphone-tab-btn" data-goto="2"><span class="tab-ico">👤</span>Profile</button>
-              <button type="button" class="iphone-tab-btn" data-goto="3"><span class="tab-ico">🏛️</span>Forum</button>
-              <button type="button" class="iphone-tab-btn" data-goto="4"><span class="tab-ico">💬</span>Chat</button>
+              <button type="button" class="iphone-tab-btn" data-goto="1"><span class="tab-ico">👤</span>Profile</button>
+              <button type="button" class="iphone-tab-btn" data-goto="2"><span class="tab-ico">🏛️</span>Forum</button>
+              <button type="button" class="iphone-tab-btn" data-goto="3"><span class="tab-ico">💬</span>Chat</button>
             </div>
           </div>
         </div>
 
         <div class="demo-caption">
-          <span class="handwritten" style="font-size:1.2rem;color:var(--ink);" id="demo-stage-label">Live Demo · Tap any tab to explore</span>
-          <div class="demo-progress-dots" id="demo-dots">
-            <button type="button" class="demo-dot active" data-goto="0" aria-label="Map demo"></button>
-            <button type="button" class="demo-dot" data-goto="1" aria-label="Artwork detail"></button>
-            <button type="button" class="demo-dot" data-goto="2" aria-label="Artist profile"></button>
-            <button type="button" class="demo-dot" data-goto="3" aria-label="Community forum"></button>
-            <button type="button" class="demo-dot" data-goto="4" aria-label="Direct messages"></button>
+          <span class="mono" style="font-size:0.7rem;" id="demo-stage-label">Live Map · Gorilla Hunt</span>
+          <div class="demo-progress-dots">
+            <button type="button" class="demo-dot active" data-goto="0" aria-label="Live Map"></button>
+            <button type="button" class="demo-dot" data-goto="1" aria-label="Artist Profile"></button>
+            <button type="button" class="demo-dot" data-goto="2" aria-label="Community Forum"></button>
+            <button type="button" class="demo-dot" data-goto="3" aria-label="Direct Messages"></button>
           </div>
         </div>
       </div>
     </div>
   </header>
-
-  <!-- HOW IT WORKS -->
-  <section id="how-it-works" class="section">
-    <div class="container">
-      <div class="eyebrow">How the Movement Works</div>
-      <h2 class="section-title">From Studio to Street in Three Steps.</h2>
-      <p class="lead">
-        Built around real-world art drops, transparent GPS coordinates, and direct artist-to-collector connection — no algorithms hiding your work.
-      </p>
-
-      <div class="grid-3">
-        <article class="card">
-          <div class="card-num">01</div>
-          <h3>Hide Art &amp; Lock Exact GPS</h3>
-          <p>
-            Photograph your piece, write a hidden-spot clue, choose One-Time Claimable Drop or Permanent Display, and lock the pin to your live GPS — or switch to offline pin mode for low-service areas.
-          </p>
-        </article>
-        <article class="card">
-          <div class="card-num">02</div>
-          <h3>Pursue With the 16-Bit Gorilla</h3>
-          <p>
-            Hunters tap any pin on the map to read your clue, set a walking path, and follow their animated red-beret gorilla across the neighborhood straight to the artwork.
-          </p>
-        </article>
-        <article class="card">
-          <div class="card-num">03</div>
-          <h3>Scan, Collect &amp; Support Artists</h3>
-          <p>
-            Scan the piece with AI camera recognition or its QR tag to claim it into your Found collection, message the artist directly, order prints via Stripe, or visit removed spots to unlock Ghost Archives.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
 
   <!-- MAP PIN SYSTEM -->
   <section id="map-pins" class="section section-warm">
@@ -393,7 +337,6 @@
   </div>
 
   <script>
-    // Update these two URLs once public App Store & Google Play links are live:
     const APP_LINKS = {
       iosPublicUrl: '',      // e.g. 'https://apps.apple.com/app/id6845392997'
       androidPublicUrl: '',  // e.g. 'https://play.google.com/store/apps/details?id=com.guerrillagallery.app'
@@ -460,13 +403,13 @@
       launchEmail.value = '';
     });
 
-    // ── LIVE 16-BIT RED-BERET GORILLA MAP & FEATURE CAROUSEL ──
+    // ── LIVE 16-BIT GORILLA SQUARE-LOOP MAP + AUTHENTIC PIN POPUPS + FEATURE DEMO ──
     (function initIphoneLiveDemo() {
       const PALETTE = {
         k: '#121318', d: '#232732', f: '#3A4050', h: '#576078',
         s: '#8894AD', m: '#78665E', n: '#A99286', p: '#D4BFB3',
         w: '#FFFFFF', r: '#DC2626', b: '#FF5C5C', c: '#8B1119',
-        g: 'rgba(0,0,0,0.32)',
+        g: 'rgba(0,0,0,0.34)',
       };
 
       const IDLE_FRAMES = [
@@ -547,34 +490,92 @@
 
       const canvas = document.getElementById('gorilla-map-canvas');
       const ctx = canvas.getContext('2d');
-      const toastEl = document.getElementById('map-live-toast');
-      const toastIcon = document.getElementById('map-toast-icon');
-      const toastTitle = document.getElementById('map-toast-title');
-      const toastSub = document.getElementById('map-toast-sub');
+      const hudStatus = document.getElementById('map-hud-status');
+      const sheetEl = document.getElementById('map-pin-sheet');
+      const sheetTitle = document.getElementById('sheet-title');
+      const sheetBadge = document.getElementById('sheet-badge');
+      const sheetArtist = document.getElementById('sheet-artist');
+      const sheetCoords = document.getElementById('sheet-coords');
+      const sheetClue = document.getElementById('sheet-clue');
 
-      // Waypoints along downtown city blocks toward the Gold Diamond One-Time Drop
-      const ROUTE = [
-        { x: 112, y: 740 },
-        { x: 112, y: 550 },
-        { x: 315, y: 550 },
-        { x: 315, y: 365 },
-        { x: 432, y: 365 },
-        { x: 432, y: 270 },
+      // 4 distinct pin types arranged cleanly on the corners of a city square!
+      const STOPS = [
+        {
+          x: 374, y: 215,
+          kind: 'diamond',
+          color: '#dc2626',
+          title: 'Red Beret Linocut #04',
+          badge: '✦ 1-Time Drop',
+          badgeBg: 'rgba(255,213,79,0.2)',
+          badgeColor: '#ffd54f',
+          artist: 'by Maya Vance · @primate_press',
+          coords: '📍 48.75192, -122.47874',
+          clue: 'Clue: Waterproof sleeve behind the cedar bench on Railroad Ave.',
+        },
+        {
+          x: 374, y: 520,
+          kind: 'flame',
+          color: '#ef4444',
+          title: 'Bayfront Octopus Mural',
+          badge: '🔥 Trending',
+          badgeBg: 'rgba(255,122,0,0.22)',
+          badgeColor: '#fb923c',
+          artist: 'by Leo Reyes · @bayink',
+          coords: '📍 48.75041, -122.47612',
+          clue: 'Clue: North brick alley wall next to the roastery loading door.',
+        },
+        {
+          x: 114, y: 520,
+          kind: 'purple',
+          color: '#a855f7',
+          title: 'Rain City Woodcut',
+          badge: '● Discovered',
+          badgeBg: 'rgba(168,85,247,0.22)',
+          badgeColor: '#c084fc',
+          artist: 'by Sora Lin · @pnw_cuts',
+          coords: '📍 48.74985, -122.48105',
+          clue: 'Clue: Under the steel footbridge beam beside the bike racks.',
+        },
+        {
+          x: 114, y: 215,
+          kind: 'black',
+          color: '#1f2328',
+          title: 'Old Mill Wheatpaste (2024)',
+          badge: '● Ghost Archive',
+          badgeBg: 'rgba(148,163,184,0.2)',
+          badgeColor: '#cbd5e1',
+          artist: 'by Devon Cole · @millworks',
+          coords: '📍 48.75230, -122.48140',
+          clue: 'Within 50m — Tap Reveal Archive to view what once stood here.',
+        },
       ];
 
-      function drawRoundPin(x, y, fill, flame) {
+      const WALK_MS = 1650;
+      const HOLD_MS = 2350;
+      const LEG_MS = WALK_MS + HOLD_MS; // 4.0s per pin corner -> 16s full square loop
+
+      function drawRoundPin(x, y, fill, flame, pulse) {
+        if (pulse) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(255, 213, 79, 0.75)';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(x, y - 24, 30, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
         if (flame) {
           ctx.save();
           ctx.fillStyle = 'rgba(255, 115, 0, 0.35)';
           ctx.beginPath();
-          ctx.arc(x, y - 22, 30, 0, Math.PI * 2);
+          ctx.arc(x, y - 20, 28, 0, Math.PI * 2);
           ctx.fill();
           ctx.fillStyle = '#ff7a00';
           ctx.beginPath();
-          ctx.moveTo(x, y - 56);
-          ctx.quadraticCurveTo(x + 26, y - 34, x + 22, y - 10);
-          ctx.quadraticCurveTo(x, y + 4, x - 22, y - 10);
-          ctx.quadraticCurveTo(x - 26, y - 34, x, y - 56);
+          ctx.moveTo(x, y - 52);
+          ctx.quadraticCurveTo(x + 24, y - 30, x + 20, y - 8);
+          ctx.quadraticCurveTo(x, y + 4, x - 20, y - 8);
+          ctx.quadraticCurveTo(x - 24, y - 30, x, y - 52);
           ctx.fill();
           ctx.restore();
         }
@@ -584,60 +585,66 @@
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.moveTo(x, y);
-        ctx.quadraticCurveTo(x - 20, y - 18, x - 20, y - 32);
-        ctx.arc(x, y - 32, 20, Math.PI, 0, false);
-        ctx.quadraticCurveTo(x + 20, y - 18, x, y);
+        ctx.quadraticCurveTo(x - 18, y - 16, x - 18, y - 29);
+        ctx.arc(x, y - 29, 18, Math.PI, 0, false);
+        ctx.quadraticCurveTo(x + 18, y - 16, x, y);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
         ctx.fillStyle = flame ? '#fff3b0' : 'rgba(255,255,255,0.85)';
         ctx.beginPath();
-        ctx.arc(x, y - 32, 6.5, 0, Math.PI * 2);
+        ctx.arc(x, y - 29, 6, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
 
-      function drawDiamondPin(x, y, fill) {
+      function drawDiamondPin(x, y, fill, pulse) {
+        if (pulse) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(255, 213, 79, 0.85)';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(x, y - 26, 32, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
         ctx.save();
-        ctx.shadowColor = 'rgba(255, 213, 79, 0.7)';
-        ctx.shadowBlur = 16;
+        ctx.shadowColor = 'rgba(255, 213, 79, 0.65)';
+        ctx.shadowBlur = 14;
         ctx.fillStyle = fill;
         ctx.strokeStyle = '#ffd54f';
-        ctx.lineWidth = 4.5;
+        ctx.lineWidth = 4;
         ctx.beginPath();
-        ctx.moveTo(x, y - 56);
-        ctx.lineTo(x + 26, y - 28);
+        ctx.moveTo(x, y - 52);
+        ctx.lineTo(x + 23, y - 26);
         ctx.lineTo(x, y);
-        ctx.lineTo(x - 26, y - 28);
+        ctx.lineTo(x - 23, y - 26);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
         ctx.shadowBlur = 0;
-        // 4-point star
         ctx.fillStyle = '#fff8dc';
+        const cy = y - 26;
         ctx.beginPath();
-        const cy = y - 28;
-        ctx.moveTo(x, cy - 11);
-        ctx.lineTo(x + 3.5, cy - 3.5);
-        ctx.lineTo(x + 11, cy);
-        ctx.lineTo(x + 3.5, cy + 3.5);
-        ctx.lineTo(x, cy + 11);
-        ctx.lineTo(x - 3.5, cy + 3.5);
-        ctx.lineTo(x - 11, cy);
-        ctx.lineTo(x - 3.5, cy - 3.5);
+        ctx.moveTo(x, cy - 10);
+        ctx.lineTo(x + 3, cy - 3);
+        ctx.lineTo(x + 10, cy);
+        ctx.lineTo(x + 3, cy + 3);
+        ctx.lineTo(x, cy + 10);
+        ctx.lineTo(x - 3, cy + 3);
+        ctx.lineTo(x - 10, cy);
+        ctx.lineTo(x - 3, cy - 3);
         ctx.closePath();
         ctx.fill();
         ctx.restore();
       }
 
       function drawGorilla(x, y, grid, flipX) {
-        const px = 3.2;
+        const px = 2.9;
         const size = 24 * px;
         ctx.save();
-        ctx.translate(x, y - size * 0.78);
-        if (flipX) {
-          ctx.scale(-1, 1);
-        }
+        ctx.translate(x, y - size * 0.72);
+        if (flipX) ctx.scale(-1, 1);
         const ox = -size / 2;
         for (let r = 0; r < 24; r++) {
           const row = grid[r];
@@ -651,135 +658,125 @@
         ctx.restore();
       }
 
-      let mapStartTime = performance.now();
-      const WALK_DURATION_MS = 4600;
-      const CLAIM_HOLD_MS = 1800;
-      const CYCLE_MS = WALK_DURATION_MS + CLAIM_HOLD_MS;
-
-      // Precompute total route length
-      const segLens = [];
-      let totalLen = 0;
-      for (let i = 0; i < ROUTE.length - 1; i++) {
-        const dx = ROUTE[i + 1].x - ROUTE[i].x;
-        const dy = ROUTE[i + 1].y - ROUTE[i].y;
-        const d = Math.hypot(dx, dy);
-        segLens.push(d);
-        totalLen += d;
-      }
-
-      function pointAlongRoute(t) {
-        let dist = Math.max(0, Math.min(1, t)) * totalLen;
-        for (let i = 0; i < segLens.length; i++) {
-          if (dist <= segLens[i] || i === segLens.length - 1) {
-            const frac = segLens[i] ? dist / segLens[i] : 0;
-            const a = ROUTE[i], b = ROUTE[i + 1];
-            return {
-              x: a.x + (b.x - a.x) * frac,
-              y: a.y + (b.y - a.y) * frac,
-              facingLeft: b.x < a.x,
-            };
-          }
-          dist -= segLens[i];
-        }
-        return { x: ROUTE[0].x, y: ROUTE[0].y, facingLeft: false };
-      }
+      let mapOriginTime = performance.now();
+      let lastShownPin = -1;
 
       function renderMapFrame(now) {
-        const elapsed = (now - mapStartTime) % CYCLE_MS;
-        const isClaimed = elapsed >= WALK_DURATION_MS;
-        const t = Math.min(1, elapsed / WALK_DURATION_MS);
+        const elapsed = (now - mapOriginTime) % (LEG_MS * STOPS.length);
+        const legIdx = Math.floor(elapsed / LEG_MS); // destination corner index (0..3)
+        const legTime = elapsed % LEG_MS;
+        const isAtPin = legTime >= WALK_MS;
+        const t = Math.min(1, legTime / WALK_MS);
 
-        // Dark stylized city map background
+        const fromStop = STOPS[(legIdx + STOPS.length - 1) % STOPS.length];
+        const toStop = STOPS[legIdx];
+
+        const gx = fromStop.x + (toStop.x - fromStop.x) * t;
+        const gy = fromStop.y + (toStop.y - fromStop.y) * t;
+        const facingLeft = toStop.x < fromStop.x;
+
+        // Dark stylized city blocks background
         ctx.fillStyle = '#121821';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        // City parks & waterfront
-        ctx.fillStyle = '#162822';
-        ctx.fillRect(36, 130, 175, 195);
-        ctx.fillRect(350, 610, 190, 210);
+        // Center park inside the square loop
+        ctx.fillStyle = '#152922';
+        ctx.fillRect(142, 245, 204, 245);
         ctx.fillStyle = '#102030';
         ctx.beginPath();
         ctx.moveTo(0, 0);
-        ctx.lineTo(568, 0);
-        ctx.lineTo(568, 120);
-        ctx.quadraticCurveTo(280, 175, 0, 105);
+        ctx.lineTo(488, 0);
+        ctx.lineTo(488, 108);
+        ctx.quadraticCurveTo(244, 150, 0, 96);
         ctx.closePath();
         ctx.fill();
 
-        // City street grid
-        ctx.strokeStyle = '#232e3f';
+        // City street grid forming the clean square block
+        ctx.strokeStyle = '#243042';
         ctx.lineWidth = 10;
-        [112, 220, 315, 432, 520].forEach((x) => {
-          ctx.beginPath(); ctx.moveTo(x, 110); ctx.lineTo(x, 960); ctx.stroke();
+        [114, 244, 374].forEach((x) => {
+          ctx.beginPath(); ctx.moveTo(x, 96); ctx.lineTo(x, 840); ctx.stroke();
         });
-        [200, 365, 550, 740].forEach((y) => {
-          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(568, y); ctx.stroke();
+        [215, 368, 520, 675].forEach((y) => {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(488, y); ctx.stroke();
         });
 
-        // Subtle street labels
         ctx.fillStyle = '#475569';
-        ctx.font = 'bold 16px "JetBrains Mono", monospace';
-        ctx.fillText('HOLLY ST', 24, 354);
-        ctx.fillText('RAILROAD AVE', 330, 538);
-        ctx.fillText('BAYFRONT PARK', 52, 225);
+        ctx.font = 'bold 14px "JetBrains Mono", monospace';
+        ctx.fillText('HOLLY ST', 16, 204);
+        ctx.fillText('RAILROAD AVE', 258, 509);
+        ctx.fillText('ART PARK', 202, 336);
 
-        // Dashed emerald walking route
+        // Full square path outline (subtle) + active glowing emerald leg
         ctx.save();
-        ctx.strokeStyle = isClaimed ? '#22c55e' : '#34d399';
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.25)';
+        ctx.lineWidth = 4;
+        ctx.setLineDash([8, 8]);
+        ctx.strokeRect(114, 215, 260, 305);
+        ctx.strokeStyle = '#34d399';
         ctx.lineWidth = 6;
-        ctx.setLineDash([14, 10]);
-        ctx.lineDashOffset = -(now / 30);
+        ctx.setLineDash([12, 9]);
+        ctx.lineDashOffset = -(now / 28);
         ctx.beginPath();
-        ROUTE.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+        ctx.moveTo(fromStop.x, fromStop.y);
+        ctx.lineTo(toStop.x, toStop.y);
         ctx.stroke();
         ctx.restore();
 
-        // Ambient art pins on the city map
-        drawRoundPin(178, 290, '#ef4444', true);  // Trending Red Pin
-        drawRoundPin(220, 685, '#22c55e', false); // Your Art (Green)
-        drawRoundPin(492, 650, '#a855f7', false); // Discovered (Purple)
-        drawRoundPin(105, 455, '#1f2328', false); // Ghost Archive (Black)
+        // Center park: Your Art (Green Pin)
+        drawRoundPin(244, 380, '#22c55e', false, false);
 
-        // Target pin: Gold Diamond One-Time Drop -> flips to Black Ghost Archive on claim!
-        if (isClaimed) {
-          drawRoundPin(432, 270, '#1f2328', false);
-        } else {
-          drawDiamondPin(432, 270, '#dc2626');
-        }
+        // Draw all 4 distinct corner pins
+        STOPS.forEach((s, idx) => {
+          const highlight = isAtPin && idx === legIdx;
+          if (s.kind === 'diamond') {
+            drawDiamondPin(s.x, s.y, s.color, highlight);
+          } else {
+            drawRoundPin(s.x, s.y, s.color, s.kind === 'flame', highlight);
+          }
+        });
 
-        // Gorilla sprite along route
-        const pos = pointAlongRoute(t);
-        const frameIdx = Math.floor(now / 180);
-        const grid = isClaimed
+        // Draw animated 16-bit Gorilla
+        const frameIdx = Math.floor(now / 170);
+        const grid = isAtPin
           ? IDLE_FRAMES[frameIdx % IDLE_FRAMES.length]
           : WALK_FRAMES[frameIdx % WALK_FRAMES.length];
-        drawGorilla(pos.x, pos.y, grid, !isClaimed && pos.facingLeft);
+        drawGorilla(gx, gy, grid, !isAtPin && facingLeft);
 
-        // Update live map bottom toast
-        if (isClaimed) {
-          toastEl.classList.add('claimed');
-          toastIcon.textContent = '✦';
-          toastTitle.textContent = 'Art Found & Claimed!';
-          toastSub.textContent = 'Gold Diamond pin archived to Black Ghost Pin.';
+        // Authentic in-app bottom sheet pops up cleanly whenever Gorilla lands on a pin
+        if (isAtPin) {
+          if (lastShownPin !== legIdx) {
+            lastShownPin = legIdx;
+            sheetTitle.textContent = toStop.title;
+            sheetBadge.textContent = toStop.badge;
+            sheetBadge.style.background = toStop.badgeBg;
+            sheetBadge.style.color = toStop.badgeColor;
+            sheetArtist.textContent = toStop.artist;
+            sheetCoords.textContent = toStop.coords;
+            sheetClue.textContent = toStop.clue;
+            hudStatus.textContent = 'Arrived · ' + toStop.badge;
+          }
+          sheetEl.classList.add('visible');
         } else {
-          toastEl.classList.remove('claimed');
-          toastIcon.textContent = '🦍';
-          toastTitle.textContent = 'Pursuing "Red Beret Linocut"';
-          toastSub.textContent = '48.7519° N · Clue: Behind cedar planter';
+          if (lastShownPin !== -1) {
+            lastShownPin = -1;
+            hudStatus.textContent = 'Walking to next pin...';
+          }
+          sheetEl.classList.remove('visible');
         }
 
         requestAnimationFrame(renderMapFrame);
       }
       requestAnimationFrame(renderMapFrame);
 
-      // Interactive + Auto-Advancing Feature Carousel across all 5 app tiles
-      const SLIDE_DURATIONS = [6400, 3800, 3800, 3800, 3800];
+      // Interactive + Auto-Advancing Feature Carousel:
+      // Let Gorilla complete full 4-pin square walk (16s), then tour Profile -> Forum -> Chat (3.6s each)
+      const SLIDE_DURATIONS = [16000, 3600, 3600, 3600];
       const SLIDE_LABELS = [
-        '1/5 · Live 16-Bit Gorilla Map Hunt',
-        '2/5 · Artwork Detail & One-Time Drop',
-        '3/5 · Artist Profile & Found Gallery',
-        '4/5 · Local / Regional / Global Forum',
-        '5/5 · Direct Chat & AI Camera Scan',
+        'Live Map · 16-Bit Gorilla Hunt',
+        'Artist Profile & Collection',
+        'Local · Regional · Global Forum',
+        'Direct Chat & AI Scan',
       ];
       const slides = document.querySelectorAll('.demo-slide');
       const tabBtns = document.querySelectorAll('.iphone-tab-btn');
@@ -791,7 +788,8 @@
       function goToSlide(idx, userTriggered = false) {
         activeSlide = idx % slides.length;
         if (activeSlide === 0) {
-          mapStartTime = performance.now();
+          mapOriginTime = performance.now();
+          lastShownPin = -1;
         }
         slides.forEach((s, i) => s.classList.toggle('active', i === activeSlide));
         tabBtns.forEach((b, i) => b.classList.toggle('active', i === activeSlide));
@@ -799,7 +797,7 @@
         stageLabel.textContent = SLIDE_LABELS[activeSlide];
 
         clearTimeout(autoTimer);
-        const delay = userTriggered ? SLIDE_DURATIONS[activeSlide] + 3000 : SLIDE_DURATIONS[activeSlide];
+        const delay = userTriggered ? SLIDE_DURATIONS[activeSlide] + 4000 : SLIDE_DURATIONS[activeSlide];
         autoTimer = setTimeout(() => goToSlide((activeSlide + 1) % slides.length, false), delay);
       }
 
